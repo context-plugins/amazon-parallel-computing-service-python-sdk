@@ -1,0 +1,23 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .enums.reason import ReasonOrStr
+from .validation_exception_field import ValidationExceptionField, ValidationExceptionFieldDict
+
+
+class ValidationExceptionError(SdkBaseModel):
+    message: str
+    reason: ReasonOrStr
+    """The specific reason or cause of the validation error."""
+
+    field_list: Optional[list[ValidationExceptionField]] = Field(default=UNSET, alias="fieldList")
+    """A list of fields or properties that failed validation."""
+
+
+class ValidationExceptionErrorDict(TypedDict):
+    message: str
+    reason: ReasonOrStr
+    field_list: NotRequired[list[ValidationExceptionFieldDict]]
